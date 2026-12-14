@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste de Arquétipo — Mundo Empreendedor</title>
+<meta name="description" content="Descubra o arquétipo da sua marca entre os 12 clássicos e o que ele muda no posicionamento, na narrativa e no tom de voz. Ferramenta do Mundo Empreendedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+h1,h2,.brand,.btn,.big,.qtitle{font-family:'Montserrat',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:40px}
+.brand{font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:20px 0 8px;max-width:640px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:26px}
+.field{margin-bottom:18px}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+input[type=text]{width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:15px 16px;color:var(--off);font-family:inherit;font-size:16px;outline:none}
+input[type=text]:focus{border-color:var(--blue-light)}
+input[type=text].erro{border-color:#E4572E}
+.erro-msg{color:#FF9B7A;font-size:13px;margin-top:8px;display:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:16px 28px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:#1FA855}
+.btn.whats:hover{background:#25C05F}
+.full{width:100%;margin-top:6px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:13px}
+.meta b{color:var(--off);font-size:20px;display:block;font-family:'Montserrat',sans-serif}
+.progress{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.qtitle{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.35;margin:26px 0 8px}
+.qhint{color:var(--muted);font-size:14px;margin-bottom:22px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:560px){.scale{grid-template-columns:1fr}}
+.scale button{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.18);border-radius:16px;padding:18px 10px;color:var(--off);font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.scale button:hover{border-color:var(--blue-light);background:rgba(23,75,222,.14);transform:translateY(-1px)}
+.scale button.sel{border-color:var(--blue-light);background:rgba(23,75,222,.25)}
+.scale .num{display:block;font-family:'Montserrat',sans-serif;font-weight:800;font-size:24px;margin-bottom:6px}
+.scale .rot{display:block;font-size:12px;line-height:1.4;color:var(--grey)}
+@media(max-width:560px){.scale button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px}.scale .num{margin:0}.scale .rot{font-size:14px}}
+.back{background:none;border:none;color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;margin-top:20px;padding:6px 0}
+.back:hover{color:var(--off)}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:640px){.result-grid{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:24px}
+.panel h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.big{font-size:26px;font-weight:800;line-height:1.2}
+.big em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+.second{color:var(--grey);margin-top:8px;font-size:15px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:12px;margin-top:12px;font-size:13px}
+@media(max-width:520px){.bar-row{grid-template-columns:112px 1fr 44px}}
+.bar{height:10px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:99px;transition:width .6s}
+.bar-row.top{font-weight:700}
+.precisao{font-family:'Montserrat',sans-serif;font-weight:800;font-size:44px;line-height:1}
+.guide{margin-top:18px}
+.guide h3{font-size:17px;margin-bottom:10px;letter-spacing:0;text-transform:none;color:var(--off);font-family:'Montserrat',sans-serif}
+.guide p,.guide li{color:var(--grey);line-height:1.7;font-size:15px}
+.guide ul{padding-left:20px;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+.saved{margin-top:34px}
+.saved h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.saved-item{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:16px;padding:16px 18px;color:var(--off);font-family:inherit;cursor:pointer;margin-bottom:10px;transition:border-color .15s}
+.saved-item:hover{border-color:var(--blue-light)}
+.saved-item b{font-size:15px;display:block}
+.saved-item span{color:var(--muted);font-size:13px}
+.saved-item .perfil{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--blue-light);white-space:nowrap;text-align:right}
+.saved-del{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px}
+.saved-del:hover{color:#FF9B7A}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+.hidden{display:none!important}
+.print-head{display:none;margin-bottom:24px}
+.print-head .rule{width:56px;height:4px;background:#174BDE;margin:10px 0}
+@page{margin:16mm}
+@media print{
+  body{background:#fff;color:#0B1423}
+  header,.actions,.back,footer,.saved,.noprint{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .panel,.card{background:#F5F5F2;border-color:#D9DEE5;break-inside:avoid}
+  .panel h3{color:#5A6B84}
+  .brand small,.second,.guide p,.guide li,.lead{color:#3A465C}
+  h1 em,h2 em,.big em{color:#174BDE}
+  .ctx{color:#174BDE}
+  .bar{background:#D9DEE5}
+  .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-head{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de marca</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Teste de Arquétipo · 36 afirmações · 5 minutos</div>
+  <h1>Qual arquétipo a sua marca <em>encarna</em>?</h1>
+  <p class="lead">Toda marca forte ocupa um lugar claro na cabeça do cliente. Responda pensando na sua marca — empresa ou marca pessoal — do jeito que ela <b>é e quer ser percebida</b>, e descubra qual dos 12 arquétipos comanda o seu posicionamento.</p>
+  <div class="card">
+    <div class="field">
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+      <div class="erro-msg" id="erro-nome">Conta pra gente o seu nome para começar.</div>
+    </div>
+    <div class="field">
+      <label for="empresa">Empresa / marca</label>
+      <input type="text" id="empresa" placeholder="Qual marca estamos analisando?" autocomplete="organization">
+    </div>
+    <button class="btn full" id="start">Começar o teste</button>
+  </div>
+  <div class="meta">
+    <div><b>36</b>afirmações rápidas</div>
+    <div><b>12</b>arquétipos analisados</div>
+    <div><b>PDF</b>resultado bonito para salvar</div>
+  </div>
+  <div class="saved hidden" id="saved-box">
+    <h3>Resultados salvos neste aparelho</h3>
+    <div id="saved-list"></div>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="qmeta"><span>Teste de Arquétipo</span><span id="qcount"></span></div>
+  <div class="progress"><i id="qbar"></i></div>
+  <div class="qtitle" id="qtitle"></div>
+  <div class="qhint">Quanto essa afirmação combina com a sua marca?</div>
+  <div class="scale" id="qopts"></div>
+  <button class="back" id="qback">← Voltar</button>
+</section>
+
+<section id="result" class="hidden">
+  <div class="print-head">
+    <div class="brand" style="color:#0B1423">Mundo Empreendedor</div>
+    <div class="rule"></div>
+    <div style="color:#3A465C;font-size:13px">Negócios conectados. Crescimento com direção.</div>
+  </div>
+  <div class="ctx">Seu resultado · Teste de Arquétipo</div>
+  <h2 id="rtitle"></h2>
+  <p class="lead" id="rlead"></p>
+  <div class="result-grid" id="rpanels"></div>
+  <div id="rguides"></div>
+  <div class="actions">
+    <button class="btn" id="pdf">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="again">Refazer o teste</button>
+    <button class="btn ghost" id="tohome">Ver resultados salvos</button>
+  </div>
+</section>
+
+<footer>
+  <div class="noprint">Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<script>
+const ARQUETIPOS={
+ inocente:{nome:'Inocente',lema:'simplicidade, pureza e otimismo',
+   desc:'A marca Inocente promete um mundo simples e bom. Transmite confiança pela transparência, pela leveza e pela sensação de que está tudo bem — sem cinismo, sem complicação.',
+   desejo:'Felicidade e segurança: viver bem, sem medo e sem culpa.',
+   medo:'Ser punido por errar; perder a simplicidade e a confiança.',
+   posicionamento:'Posicione-se como a escolha segura e descomplicada da categoria: preço claro, processo simples, promessa fácil de entender. Fuja de polêmica e de linguagem agressiva.',
+   narrativa:'Histórias de recomeço, de vida boa e de "voltar ao essencial". O vilão da narrativa é a complicação — burocracia, excesso, maldade do mercado.',
+   tom:'Leve, otimista e direto. Frases curtas, palavras do dia a dia, zero jargão. Visual limpo, claro e arejado reforça o arquétipo.',
+   evitar:'Ironia pesada, promessa milagrosa e estética sombria — qualquer coisa que quebre a sensação de pureza.'},
+ explorador:{nome:'Explorador',lema:'liberdade, descoberta e caminho próprio',
+   desc:'A marca Exploradora vende liberdade. Ela convida o cliente a sair da rotina, descobrir o novo e escrever a própria história — o produto é o equipamento da jornada.',
+   desejo:'Liberdade para explorar o mundo e a si mesmo.',
+   medo:'Ficar preso: rotina, tédio e uma vida sem descoberta.',
+   posicionamento:'Posicione-se contra a mesmice da categoria: "para quem não aceita o caminho de todo mundo". Experiência e descoberta valem mais que especificação técnica.',
+   narrativa:'Jornada, estrada, horizonte. O cliente é o viajante; a marca é a bússola. Mostre lugares, bastidores e quem já foi mais longe.',
+   tom:'Aventureiro e inspirador, sem ser ingênuo. Verbos de movimento: descubra, vá, explore. Imagens de espaço aberto e luz natural.',
+   evitar:'Linguagem de escritório, excesso de regra e promessa de conforto — o Explorador não quer sofá, quer caminho.'},
+ sabio:{nome:'Sábio',lema:'conhecimento, verdade e clareza',
+   desc:'A marca Sábia é a autoridade que explica. Ela não grita: ensina. O cliente confia porque percebe profundidade, método e compromisso com a verdade.',
+   desejo:'Entender o mundo e tomar decisões com base em conhecimento.',
+   medo:'Ignorância, engano e ser desmascarado como superficial.',
+   posicionamento:'Posicione-se como a referência técnica e intelectual do nicho: conteúdo denso, dados, método próprio nomeado. Quem ensina, comanda a categoria.',
+   narrativa:'Da confusão à clareza. A marca revela o que os outros escondem ou não sabem explicar — análise, bastidor técnico, "o que ninguém te conta" com fundamento.',
+   tom:'Preciso, sereno e fundamentado. Cita fonte, mostra número, explica o porquê. Evita hype e superlativo vazio.',
+   evitar:'Promessa exagerada, urgência artificial e opinião sem base — um deslize de credibilidade custa caro para o Sábio.'},
+ heroi:{nome:'Herói',lema:'coragem, superação e vitória',
+   desc:'A marca Herói encara o desafio de frente. Ela existe para vencer um inimigo claro — a mediocridade, o problema do cliente, o concorrente — e prova isso com resultado.',
+   desejo:'Provar valor por meio de coragem e conquista.',
+   medo:'Fraqueza, derrota e ser visto como incapaz.',
+   posicionamento:'Posicione-se como quem resolve o problema difícil que os outros evitam. Mostre placar: antes e depois, números, casos de virada.',
+   narrativa:'O cliente está numa batalha e a marca é o aliado que entra junto. Desafio, esforço, vitória — nessa ordem, sem atalho mágico.',
+   tom:'Firme, motivador e direto. Frases de comando e compromisso: "a gente resolve", "sem desculpa". Energia alta, mas com honra.',
+   evitar:'Vitimismo, desculpa e arrogância vazia — o Herói sem prova vira só barulho.'},
+ rebelde:{nome:'Fora da Lei / Rebelde',lema:'ruptura, liberdade e verdade sem filtro',
+   desc:'A marca Rebelde existe para quebrar a regra que não faz mais sentido. Ela atrai quem está cansado do padrão da categoria e quer uma alternativa com atitude.',
+   desejo:'Liberdade radical: derrubar o que está ultrapassado.',
+   medo:'Ser comum, obediente e esquecível.',
+   posicionamento:'Posicione-se contra o status quo nomeando o inimigo: o jeito velho, o monopólio, a burocracia. Quem tenta agradar todo mundo não é rebelde.',
+   narrativa:'Manifesto, provocação e bastidor sem maquiagem. A marca diz o que os concorrentes têm medo de dizer — e sustenta com entrega.',
+   tom:'Provocador, franco e com humor ácido na medida. Linguagem da rua, sem corporativês. Visual com contraste e atitude.',
+   evitar:'Rebeldia só no discurso: se a entrega é igual à dos outros, o cliente percebe e a marca vira piada.'},
+ mago:{nome:'Mago',lema:'transformação e o impossível que acontece',
+   desc:'A marca Maga promete transformação: depois dela, nada volta a ser como antes. Ela vende a virada — o momento em que o cliente percebe que o impossível era só falta de método.',
+   desejo:'Transformar a realidade e realizar o que parecia impossível.',
+   medo:'Consequência negativa inesperada; a magia falhar em público.',
+   posicionamento:'Posicione-se pelo resultado transformador, não pelo processo: "antes e depois" é a sua prova. Crie rituais, nomes próprios e uma experiência que pareça maior que o produto.',
+   narrativa:'Revelação e virada de chave. O cliente chega de um jeito e sai de outro. Mistério na medida: mostre o efeito, guarde parte do método.',
+   tom:'Inspirador e um pouco misterioso, sem cair em charlatanismo. Palavras de transformação: destrave, vire a chave, novo nível.',
+   evitar:'Prometer milagre sem entrega — o Mago que não transforma vira ilusionista, e o mercado cobra.'},
+ comum:{nome:'Cara Comum',lema:'pertencimento e gente como a gente',
+   desc:'A marca Cara Comum é "gente como a gente". Sem pedestal, sem ostentação: ela ganha pela proximidade, pelo preço justo e pela sensação de pertencer.',
+   desejo:'Pertencer e ser aceito como é, sem precisar fingir.',
+   medo:'Ser excluído ou parecer arrogante e distante.',
+   posicionamento:'Posicione-se como a opção honesta e acessível da categoria: sem letra miúda, sem frescura. O cliente se vê na marca — e é isso que fideliza.',
+   narrativa:'Vida real: bastidor, cliente comum vencendo, humor do dia a dia. Nada de palco distante; a história acontece na mesa da cozinha.',
+   tom:'Coloquial, caloroso e bem-humorado. Fala como o cliente fala. Visual simples e humano, com gente de verdade.',
+   evitar:'Luxo, distância e linguagem de elite — qualquer sinal de "somos melhores que você" quebra o arquétipo.'},
+ amante:{nome:'Amante',lema:'desejo, intimidade e experiência sensorial',
+   desc:'A marca Amante vende desejo e conexão íntima. Ela cuida dos sentidos, do detalhe e da experiência — o cliente não compra o produto, compra como se sente com ele.',
+   desejo:'Intimidade, prazer e ser desejado.',
+   medo:'Rejeição, frieza e perder o encanto.',
+   posicionamento:'Posicione-se pela experiência e pelo acabamento: design, ritual, atendimento que faz o cliente se sentir especial. Preço premium se sustenta no desejo, não na planilha.',
+   narrativa:'Encontro, sedução e momento a dois com a marca. Mostre textura, bastidor caprichado e o cliente sendo cuidado em cada detalhe.',
+   tom:'Sensorial e envolvente, com ritmo mais lento. Palavras de prazer e cuidado, sem vulgaridade. Visual rico em textura e luz quente.',
+   evitar:'Pressa, desconto gritado e comunicação fria — o Amante perde o encanto quando vira liquidação.'},
+ bobo:{nome:'Bobo da Corte',lema:'alegria, humor e leveza',
+   desc:'A marca Bobo da Corte existe para fazer rir e aliviar. Ela desarma o cliente pelo humor, vira assunto e é lembrada porque diverte antes de vender.',
+   desejo:'Aproveitar a vida e viver o momento com alegria.',
+   medo:'Tédio, seriedade excessiva e ser ignorado.',
+   posicionamento:'Posicione-se como a marca divertida da categoria — a que o cliente segue pelo conteúdo e compra pela simpatia. Humor com identidade própria, não meme genérico.',
+   narrativa:'Situações engraçadas do dia a dia do cliente, com a marca rindo junto — nunca rindo do cliente. O vilão é o tédio e a formalidade.',
+   tom:'Engraçado, rápido e espontâneo. Timing de comédia, referências populares e coragem de não se levar a sério.',
+   evitar:'Humor que ofende ou que esconde produto ruim: graça sem entrega cansa rápido.'},
+ cuidador:{nome:'Cuidador',lema:'proteção, serviço e generosidade',
+   desc:'A marca Cuidadora protege e serve. Ela existe para cuidar do cliente — e o cliente sente isso em cada detalhe, do atendimento ao pós-venda.',
+   desejo:'Proteger e cuidar dos outros; ser necessário.',
+   medo:'Egoísmo, ingratidão e não conseguir ajudar quem precisa.',
+   posicionamento:'Posicione-se pelo serviço e pela segurança: garantia real, suporte humano, acompanhamento de verdade. Quem cuida, retém.',
+   narrativa:'Histórias de quem foi amparado no momento difícil. A marca aparece quando o cliente mais precisa — e fica depois da venda.',
+   tom:'Acolhedor, paciente e generoso. "Estamos com você" precisa ser verdade operacional, não slogan.',
+   evitar:'Descuido no atendimento e promessa de cuidado sem estrutura — o Cuidador que abandona perde a razão de existir.'},
+ criador:{nome:'Criador',lema:'originalidade e obra que fica',
+   desc:'A marca Criadora faz o que não existia. Ela valoriza originalidade, autoria e capricho — o produto é uma obra, e o cliente compra a assinatura de quem fez.',
+   desejo:'Criar algo de valor duradouro e expressar uma visão única.',
+   medo:'Mediocridade, cópia e uma visão mal executada.',
+   posicionamento:'Posicione-se pela autoria: processo criativo visível, edição limitada, assinatura. Não concorra por preço; concorra por originalidade.',
+   narrativa:'Bastidor da criação: rascunho, tentativa, erro e obra pronta. Mostre a mão de quem faz — é isso que o cliente coleciona.',
+   tom:'Expressivo e autoral, com vocabulário próprio. Visual com identidade forte e reconhecível de longe.',
+   evitar:'Copiar concorrente e padronizar demais: o Criador que vira commodity perde o cliente que pagava pela obra.'},
+ governante:{nome:'Governante',lema:'ordem, prestígio e comando',
+   desc:'A marca Governante comanda a categoria. Ela transmite ordem, prestígio e controle — o cliente compra a segurança de estar com quem manda no assunto.',
+   desejo:'Controle, ordem e prosperidade; liderar com legitimidade.',
+   medo:'Caos, perda de autoridade e ser destronado.',
+   posicionamento:'Posicione-se como o padrão da categoria: a referência que os outros seguem. Preço premium, presença institucional e prova de liderança.',
+   narrativa:'Legado, tradição e excelência sustentada. A marca não corre atrás de tendência: ela define o rumo e os outros acompanham.',
+   tom:'Seguro, elegante e contido. Poucas palavras, muito peso. Visual clássico, simétrico e impecável.',
+   evitar:'Desorganização visível e desconto desesperado — o Governante não implora cliente, ele atrai.'}
+};
+const KEYS=Object.keys(ARQUETIPOS);
+// 36 afirmações originais, 3 por arquétipo
+const AFIRMACOES=[
+ {a:'inocente',t:'Minha marca transmite leveza e a sensação de que está tudo bem.'},
+ {a:'inocente',t:'Quero que o cliente sinta que comprar de mim é simples e sem risco.'},
+ {a:'inocente',t:'Transparência e honestidade são a base da minha comunicação.'},
+ {a:'explorador',t:'Minha marca convida o cliente a sair da rotina e descobrir algo novo.'},
+ {a:'explorador',t:'Liberdade é um valor central do que eu vendo.'},
+ {a:'explorador',t:'Prefiro mostrar caminhos e experiências a listar especificações.'},
+ {a:'sabio',t:'Minha marca é reconhecida pelo conhecimento profundo do assunto.'},
+ {a:'sabio',t:'Ensinar o cliente faz parte da minha estratégia de venda.'},
+ {a:'sabio',t:'Prefiro convencer com dados e argumentos a convencer com emoção.'},
+ {a:'heroi',t:'Minha marca encara de frente o problema difícil do cliente.'},
+ {a:'heroi',t:'Mostro resultados e vitórias como prova do meu valor.'},
+ {a:'heroi',t:'Quero ser visto como quem resolve o que os outros evitam.'},
+ {a:'rebelde',t:'Minha marca questiona abertamente o jeito tradicional do meu mercado.'},
+ {a:'rebelde',t:'Prefiro provocar e ser lembrado a agradar todo mundo.'},
+ {a:'rebelde',t:'Existe um "inimigo" claro contra o qual minha marca se posiciona.'},
+ {a:'mago',t:'Minha marca promete uma transformação profunda na vida do cliente.'},
+ {a:'mago',t:'O "antes e depois" é a prova mais forte do que eu entrego.'},
+ {a:'mago',t:'Crio rituais e uma experiência que parece maior que o produto.'},
+ {a:'comum',t:'Minha marca fala como o cliente fala, sem pedestal.'},
+ {a:'comum',t:'Preço justo e acessibilidade fazem parte do meu posicionamento.'},
+ {a:'comum',t:'Quero que o cliente se veja na minha marca, como "gente como a gente".'},
+ {a:'amante',t:'A experiência sensorial e o capricho são centrais na minha marca.'},
+ {a:'amante',t:'Quero que o cliente se sinta especial e desejado ao comprar de mim.'},
+ {a:'amante',t:'Design, textura e detalhe importam tanto quanto o produto em si.'},
+ {a:'bobo',t:'Humor é uma ferramenta séria na comunicação da minha marca.'},
+ {a:'bobo',t:'Prefiro ser a marca divertida da categoria a ser a mais formal.'},
+ {a:'bobo',t:'Meu conteúdo entretém antes de vender.'},
+ {a:'cuidador',t:'Cuidar do cliente depois da venda é prioridade na minha empresa.'},
+ {a:'cuidador',t:'Minha marca transmite proteção, acolhimento e segurança.'},
+ {a:'cuidador',t:'Atendimento humano e generoso é o meu diferencial.'},
+ {a:'criador',t:'Originalidade e autoria são o coração da minha marca.'},
+ {a:'criador',t:'Mostro o processo de criação como parte do valor do produto.'},
+ {a:'criador',t:'Prefiro criar algo único a copiar o que já funciona no mercado.'},
+ {a:'governante',t:'Minha marca quer ser a referência máxima da categoria.'},
+ {a:'governante',t:'Prestígio, ordem e padrão alto definem meu posicionamento.'},
+ {a:'governante',t:'Prefiro comandar o mercado a seguir as tendências dele.'}
+];
+const ESCALA=[
+ {v:1,rot:'Discordo totalmente'},
+ {v:2,rot:'Discordo'},
+ {v:3,rot:'Neutro'},
+ {v:4,rot:'Concordo'},
+ {v:5,rot:'Concordo totalmente'}
+];
+const STORAGE_KEY='me_arquetipo_resultados';
+let perguntas=[],idx=0,respostas=[],nome='',empresa='';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function embaralhar(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function mostrar(id){['home','quiz','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'});}
+
+function carregarSalvos(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch(e){return[];}}
+function salvarResultado(r){
+  const lista=carregarSalvos();
+  lista.unshift(r);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(lista.slice(0,50)));}catch(e){}
+  renderSalvos();
+}
+function renderSalvos(){
+  const lista=carregarSalvos();
+  const box=$('saved-box'),el=$('saved-list');
+  el.innerHTML='';
+  box.classList.toggle('hidden',lista.length===0);
+  lista.forEach(r=>{
+    const b=document.createElement('button');b.className='saved-item';
+    const info=document.createElement('div');
+    const nomeEl=document.createElement('b');nomeEl.textContent=r.nome+(r.empresa?' · '+r.empresa:'');
+    const sub=document.createElement('span');
+    sub.textContent=new Date(r.data).toLocaleDateString('pt-BR')+' — '+ARQUETIPOS[r.predominante].nome+' com '+ARQUETIPOS[r.secundario].nome+' · precisão '+r.precisao+'%';
+    info.appendChild(nomeEl);info.appendChild(sub);
+    const perfil=document.createElement('div');perfil.className='perfil';perfil.textContent=ARQUETIPOS[r.predominante].nome;
+    const del=document.createElement('span');del.className='saved-del';del.textContent='×';del.title='Excluir resultado';
+    del.onclick=ev=>{ev.stopPropagation();
+      const nova=carregarSalvos().filter(x=>x.id!==r.id);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(nova));}catch(e){}
+      renderSalvos();};
+    b.appendChild(info);b.appendChild(perfil);b.appendChild(del);
+    b.onclick=()=>mostrarResultado(r);
+    el.appendChild(b);
+  });
+}
+
+$('start').onclick=()=>{
+  nome=$('nome').value.trim();empresa=$('empresa').value.trim();
+  if(!nome){$('nome').classList.add('erro');$('erro-nome').style.display='block';$('nome').focus();return;}
+  $('nome').classList.remove('erro');$('erro-nome').style.display='none';
+  perguntas=embaralhar(AFIRMACOES);
+  idx=0;respostas=[];
+  mostrar('quiz');renderQ();
+};
+function renderQ(){
+  const q=perguntas[idx];
+  $('qcount').textContent=(idx+1)+' de '+perguntas.length;
+  $('qbar').style.width=(idx/perguntas.length*100)+'%';
+  $('qtitle').textContent=q.t;
+  $('qopts').innerHTML='';
+  ESCALA.forEach(e=>{
+    const b=document.createElement('button');
+    b.className=(respostas[idx]&&respostas[idx].v===e.v)?'sel':'';
+    b.innerHTML='<span class="num">'+e.v+'</span><span class="rot">'+e.rot+'</span>';
+    b.onclick=()=>{respostas[idx]={a:q.a,v:e.v};idx++;idx<perguntas.length?renderQ():finalizar();};
+    $('qopts').appendChild(b);
+  });
+  $('qback').style.visibility=idx===0?'hidden':'visible';
+}
+$('qback').onclick=()=>{if(idx>0){idx--;renderQ();}};
+
+function pontuar(resps){
+  const soma={},porArq={};
+  KEYS.forEach(k=>{soma[k]=0;porArq[k]=[];});
+  resps.forEach(r=>{soma[r.a]+=r.v;porArq[r.a].push(r.v);});
+  // 3 afirmações por arquétipo, escala 1-5: soma de 3 a 15
+  const rank=KEYS.map(k=>({k:k,v:soma[k],pct:Math.round(soma[k]/15*100)})).sort((a,b)=>b.v-a.v);
+  return {rank:rank,porArq:porArq};
+}
+// Nível de precisão/veracidade estimado: mede a consistência interna das respostas.
+// Não é validação científica — é um termômetro de quanto as respostas se sustentam entre si.
+function calcularPrecisao(resps,porArq){
+  const valores=resps.map(r=>r.v);
+  const media=valores.reduce((s,v)=>s+v,0)/valores.length;
+  const desvio=Math.sqrt(valores.reduce((s,v)=>s+(v-media)*(v-media),0)/valores.length);
+  // 1) consistência dentro de cada arquétipo: amplitude média entre as 3 afirmações (0 a 4)
+  let ampTotal=0;
+  KEYS.forEach(k=>{const vs=porArq[k];ampTotal+=Math.max.apply(null,vs)-Math.min.apply(null,vs);});
+  const ampMedia=ampTotal/KEYS.length;
+  const penalConsistencia=ampMedia/4*45;
+  // 2) dispersão geral baixa demais indica resposta automática (tudo igual / tudo neutro)
+  const penalDispersao=Math.min(45,Math.max(0,(1.0-desvio))*45);
+  // 3) excesso de respostas neutras (3) indica pouca convicção
+  const pctNeutro=valores.filter(v=>v===3).length/valores.length;
+  const penalNeutro=pctNeutro>0.5?Math.min(30,(pctNeutro-0.5)*60):0;
+  const indice=Math.max(5,Math.min(98,Math.round(100-penalConsistencia-penalDispersao-penalNeutro)));
+  const nivel=indice>=80?'Alta':indice>=60?'Boa':indice>=40?'Moderada':'Baixa';
+  return {indice:indice,nivel:nivel,ampMedia:ampMedia,desvio:desvio,pctNeutro:pctNeutro};
+}
+function finalizar(){
+  const p=pontuar(respostas);
+  const prec=calcularPrecisao(respostas,p.porArq);
+  const r={id:Date.now(),nome:nome,empresa:empresa,data:new Date().toISOString(),
+    scores:{},predominante:p.rank[0].k,secundario:p.rank[1].k,
+    precisao:prec.indice,nivelPrecisao:prec.nivel};
+  p.rank.forEach(x=>r.scores[x.k]={v:x.v,pct:x.pct});
+  salvarResultado(r);
+  mostrarResultado(r);
+}
+function mostrarResultado(r){
+  const rank=KEYS.map(k=>({k:k,v:r.scores[k].v,pct:r.scores[k].pct})).sort((a,b)=>b.v-a.v);
+  const [a,b]=rank,fa=ARQUETIPOS[a.k],fb=ARQUETIPOS[b.k];
+  const primeiro=r.nome?r.nome.split(' ')[0]:'';
+  $('rtitle').innerHTML=(primeiro?esc(primeiro)+', o':'O')+' arquétipo da sua marca é <em>'+fa.nome+'</em>.';
+  $('rlead').textContent=(r.empresa?r.empresa+' · ':'')+'Resultado de '+new Date(r.data).toLocaleDateString('pt-BR')+'. O predominante define o lugar da marca na cabeça do cliente; o secundário ('+fb.nome+') dá o tempero que diferencia você de outras marcas do mesmo arquétipo.';
+  const barras=rank.map((x,i)=>'<div class="bar-row'+(i<2?' top':'')+'"><span>'+(i+1)+'. '+ARQUETIPOS[x.k].nome+'</span><div class="bar"><i style="width:'+x.pct+'%"></i></div><b>'+x.pct+'%</b></div>').join('');
+  $('rpanels').innerHTML=
+    '<div class="panel"><h3>Arquétipo predominante</h3><div class="big"><em>'+fa.nome+'</em></div>'+
+    '<p class="second">'+fa.lema+'. '+fa.desc+'</p>'+
+    '<p class="second" style="margin-top:12px"><b>Desejo central:</b> '+fa.desejo+'<br><b>Maior medo:</b> '+fa.medo+'</p></div>'+
+    '<div class="panel"><h3>Ranking dos 12 arquétipos</h3>'+barras+'</div>'+
+    '<div class="panel"><h3>Arquétipo secundário</h3><div class="big">'+fb.nome+'</div>'+
+    '<p class="second">'+fb.lema+'. '+fb.desc+'</p></div>'+
+    '<div class="panel"><h3>Nível de precisão estimado</h3><div class="precisao">'+r.precisao+'%</div>'+
+    '<p class="second"><b>'+r.nivelPrecisao+'.</b> Este índice mede a consistência das suas respostas: quanto as 3 afirmações de cada arquétipo concordam entre si, se você usou a escala inteira (sem responder tudo igual ou tudo neutro) e quanta convicção as respostas mostram. É uma estimativa de veracidade do preenchimento, não uma validação científica — precisão baixa geralmente pede refazer o teste com mais calma e sinceridade.</p></div>';
+  $('rguides').innerHTML=
+    '<div class="panel guide"><h3>Aplicação em posicionamento</h3><p>'+fa.posicionamento+'</p>'+
+    '<p style="margin-top:10px">Com o tempero do secundário ('+fb.nome+'): '+fb.posicionamento.charAt(0).toLowerCase()+fb.posicionamento.slice(1)+'</p></div>'+
+    '<div class="panel guide"><h3>Aplicação em narrativa</h3><p>'+fa.narrativa+'</p></div>'+
+    '<div class="panel guide"><h3>Tom de voz da marca</h3><p>'+fa.tom+'</p>'+
+    '<p style="margin-top:10px"><b>O que evitar:</b> '+fa.evitar+'</p></div>';
+  const msg='Fiz o Teste de Arquétipo do Mundo Empreendedor'+(r.empresa?' para a '+r.empresa:'')+': o arquétipo predominante é '+fa.nome+' ('+a.pct+'%), com '+fb.nome+' ('+b.pct+'%) como secundário. Precisão estimada das respostas: '+r.precisao+'%. Descubra o da sua marca também!';
+  $('whats').href='https://wa.me/?text='+encodeURIComponent(msg);
+  mostrar('result');
+}
+$('pdf').onclick=()=>window.print();
+$('again').onclick=()=>mostrar('home');
+$('tohome').onclick=()=>{renderSalvos();mostrar('home');};
+renderSalvos();
+</script>
+</body>
+</html>
